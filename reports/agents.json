@@ -1,0 +1,480 @@
+{
+  "max_delta": 7.771561172376096e-16,
+  "scores": {
+    "Precision @1": 0.75,
+    "Recall @2": 0.75,
+    "Citation match": 1.0
+  },
+  "queries": [
+    {
+      "query": "clear",
+      "gold": "R1",
+      "hits": [
+        {
+          "id": "R1",
+          "body": "Queue the digit as a draft. Verify the batch before export.",
+          "score": 1
+        }
+      ],
+      "correct": true,
+      "recall": true
+    },
+    {
+      "query": "batch queue",
+      "gold": "R1",
+      "hits": [
+        {
+          "id": "R1",
+          "body": "Queue the digit as a draft. Verify the batch before export.",
+          "score": 2
+        }
+      ],
+      "correct": true,
+      "recall": true
+    },
+    {
+      "query": "approved",
+      "gold": "R1",
+      "hits": [
+        {
+          "id": "R1",
+          "body": "Queue the digit as a draft. Verify the batch before export.",
+          "score": 1
+        }
+      ],
+      "correct": true,
+      "recall": true
+    },
+    {
+      "query": "ready",
+      "gold": "R1",
+      "hits": [],
+      "correct": false,
+      "recall": false
+    },
+    {
+      "query": "low confidence",
+      "gold": "R2",
+      "hits": [
+        {
+          "id": "R2",
+          "body": "Hold the field for a second reading. Compare the two leading candidates.",
+          "score": 2
+        }
+      ],
+      "correct": true,
+      "recall": true
+    },
+    {
+      "query": "ambiguous",
+      "gold": "R2",
+      "hits": [
+        {
+          "id": "R2",
+          "body": "Hold the field for a second reading. Compare the two leading candidates.",
+          "score": 1
+        }
+      ],
+      "correct": true,
+      "recall": true
+    },
+    {
+      "query": "review",
+      "gold": "R2",
+      "hits": [
+        {
+          "id": "R2",
+          "body": "Hold the field for a second reading. Compare the two leading candidates.",
+          "score": 1
+        }
+      ],
+      "correct": true,
+      "recall": true
+    },
+    {
+      "query": "unsure",
+      "gold": "R2",
+      "hits": [],
+      "correct": false,
+      "recall": false
+    },
+    {
+      "query": "conflict",
+      "gold": "R3",
+      "hits": [
+        {
+          "id": "R3",
+          "body": "Pause the batch. Check the original slip against the expected value.",
+          "score": 1
+        }
+      ],
+      "correct": true,
+      "recall": true
+    },
+    {
+      "query": "different",
+      "gold": "R3",
+      "hits": [
+        {
+          "id": "R3",
+          "body": "Pause the batch. Check the original slip against the expected value.",
+          "score": 1
+        }
+      ],
+      "correct": true,
+      "recall": true
+    },
+    {
+      "query": "override",
+      "gold": "R3",
+      "hits": [
+        {
+          "id": "R3",
+          "body": "Pause the batch. Check the original slip against the expected value.",
+          "score": 1
+        }
+      ],
+      "correct": true,
+      "recall": true
+    },
+    {
+      "query": "disagrees",
+      "gold": "R3",
+      "hits": [],
+      "correct": false,
+      "recall": false
+    },
+    {
+      "query": "blank",
+      "gold": "R4",
+      "hits": [
+        {
+          "id": "R4",
+          "body": "Request a fresh scan with one centered digit.",
+          "score": 1
+        }
+      ],
+      "correct": true,
+      "recall": true
+    },
+    {
+      "query": "missing",
+      "gold": "R4",
+      "hits": [
+        {
+          "id": "R4",
+          "body": "Request a fresh scan with one centered digit.",
+          "score": 1
+        }
+      ],
+      "correct": true,
+      "recall": true
+    },
+    {
+      "query": "rescan",
+      "gold": "R4",
+      "hits": [
+        {
+          "id": "R4",
+          "body": "Request a fresh scan with one centered digit.",
+          "score": 1
+        }
+      ],
+      "correct": true,
+      "recall": true
+    },
+    {
+      "query": "illegible",
+      "gold": "R4",
+      "hits": [],
+      "correct": false,
+      "recall": false
+    }
+  ],
+  "traces": [
+    {
+      "expected": "",
+      "case": "Clear sample",
+      "result": {
+        "rank": [
+          {
+            "p": 0.9999051099576118,
+            "k": 7
+          },
+          {
+            "p": 5.582105298749166e-05,
+            "k": 5
+          },
+          {
+            "p": 2.65697510439282e-05,
+            "k": 8
+          },
+          {
+            "p": 1.0818665143169112e-05,
+            "k": 1
+          },
+          {
+            "p": 9.351059987000211e-07,
+            "k": 4
+          },
+          {
+            "p": 6.924623882564695e-07,
+            "k": 3
+          },
+          {
+            "p": 4.1276367935656244e-08,
+            "k": 2
+          },
+          {
+            "p": 7.053555556827268e-09,
+            "k": 6
+          },
+          {
+            "p": 4.181095484671756e-09,
+            "k": 9
+          },
+          {
+            "p": 4.938077937980194e-10,
+            "k": 0
+          }
+        ],
+        "route": "accept",
+        "evidence": {
+          "id": "R1",
+          "body": "Queue the digit as a draft. Verify the batch before export.",
+          "score": 1
+        },
+        "answer": "Candidate 7 \u2022 99.99% confidence. Queue the digit as a draft. Verify the batch before export. [R1]",
+        "related": null
+      }
+    },
+    {
+      "expected": "",
+      "case": "Ambiguous",
+      "result": {
+        "rank": [
+          {
+            "p": 0.4137081250151722,
+            "k": 4
+          },
+          {
+            "p": 0.39406490169411995,
+            "k": 6
+          },
+          {
+            "p": 0.1900971836974989,
+            "k": 0
+          },
+          {
+            "p": 0.0017639809706005267,
+            "k": 8
+          },
+          {
+            "p": 0.00022073516493673515,
+            "k": 5
+          },
+          {
+            "p": 0.00010086990575234132,
+            "k": 1
+          },
+          {
+            "p": 4.414239753800811e-05,
+            "k": 9
+          },
+          {
+            "p": 6.094306489044123e-08,
+            "k": 7
+          },
+          {
+            "p": 1.9106120179263796e-10,
+            "k": 2
+          },
+          {
+            "p": 2.025536424321464e-11,
+            "k": 3
+          }
+        ],
+        "route": "review",
+        "evidence": {
+          "id": "R2",
+          "body": "Hold the field for a second reading. Compare the two leading candidates.",
+          "score": 1
+        },
+        "answer": "Candidate 4 \u2022 41.37% confidence. Hold the field for a second reading. Compare the two leading candidates. [R2]",
+        "related": {
+          "id": "R4",
+          "body": "Request a fresh scan with one centered digit.",
+          "score": 1
+        }
+      }
+    },
+    {
+      "expected": "",
+      "case": "Model error",
+      "result": {
+        "rank": [
+          {
+            "p": 0.9347941281160643,
+            "k": 7
+          },
+          {
+            "p": 0.06517329926267362,
+            "k": 9
+          },
+          {
+            "p": 2.3811210775158553e-05,
+            "k": 4
+          },
+          {
+            "p": 4.569972374263038e-06,
+            "k": 5
+          },
+          {
+            "p": 3.865296642818054e-06,
+            "k": 1
+          },
+          {
+            "p": 3.187788843883284e-07,
+            "k": 0
+          },
+          {
+            "p": 6.926287009837859e-09,
+            "k": 8
+          },
+          {
+            "p": 4.351943672685716e-10,
+            "k": 3
+          },
+          {
+            "p": 1.1002567968956146e-12,
+            "k": 2
+          },
+          {
+            "p": 3.703326259266785e-15,
+            "k": 6
+          }
+        ],
+        "route": "accept",
+        "evidence": {
+          "id": "R1",
+          "body": "Queue the digit as a draft. Verify the batch before export.",
+          "score": 1
+        },
+        "answer": "Candidate 7 \u2022 93.48% confidence. Queue the digit as a draft. Verify the batch before export. [R1]",
+        "related": null
+      }
+    },
+    {
+      "expected": "9",
+      "case": "Model error",
+      "result": {
+        "rank": [
+          {
+            "p": 0.9347941281160643,
+            "k": 7
+          },
+          {
+            "p": 0.06517329926267362,
+            "k": 9
+          },
+          {
+            "p": 2.3811210775158553e-05,
+            "k": 4
+          },
+          {
+            "p": 4.569972374263038e-06,
+            "k": 5
+          },
+          {
+            "p": 3.865296642818054e-06,
+            "k": 1
+          },
+          {
+            "p": 3.187788843883284e-07,
+            "k": 0
+          },
+          {
+            "p": 6.926287009837859e-09,
+            "k": 8
+          },
+          {
+            "p": 4.351943672685716e-10,
+            "k": 3
+          },
+          {
+            "p": 1.1002567968956146e-12,
+            "k": 2
+          },
+          {
+            "p": 3.703326259266785e-15,
+            "k": 6
+          }
+        ],
+        "route": "conflict",
+        "evidence": {
+          "id": "R3",
+          "body": "Pause the batch. Check the original slip against the expected value.",
+          "score": 1
+        },
+        "answer": "Candidate 7 \u2022 93.48% confidence. Pause the batch. Check the original slip against the expected value. [R3]",
+        "related": null
+      }
+    },
+    {
+      "expected": "",
+      "case": "Clear & draw",
+      "result": {
+        "rank": [
+          {
+            "p": 0.23888768839536648,
+            "k": 7
+          },
+          {
+            "p": 0.19108578892907435,
+            "k": 4
+          },
+          {
+            "p": 0.14063384934326548,
+            "k": 9
+          },
+          {
+            "p": 0.10389632445070081,
+            "k": 0
+          },
+          {
+            "p": 0.0874600869221289,
+            "k": 5
+          },
+          {
+            "p": 0.08524801210454089,
+            "k": 8
+          },
+          {
+            "p": 0.06465130251804507,
+            "k": 3
+          },
+          {
+            "p": 0.04299756515435713,
+            "k": 2
+          },
+          {
+            "p": 0.028652435769802295,
+            "k": 6
+          },
+          {
+            "p": 0.016486946412718605,
+            "k": 1
+          }
+        ],
+        "route": "blank",
+        "evidence": {
+          "id": "R4",
+          "body": "Request a fresh scan with one centered digit.",
+          "score": 1
+        },
+        "answer": "No readable digit. Request a fresh scan with one centered digit. [R4]",
+        "related": null
+      }
+    }
+  ]
+}

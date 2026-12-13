@@ -1,0 +1,47 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>InkCheck · Review desk</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f5ef;color:#162f32;margin:auto;max-width:1110px;padding:0 26px 40px;font:16px/1.5 Arial,sans-serif}nav,header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}nav{padding:22px 0;border-bottom:1px solid #ced7cd}strong{font-size:24px;letter-spacing:-1px}strong i{background:#133c39;color:#d5fa84;padding:5px 10px;border-radius:10px;margin-right:8px}small,label,h3{font:bold 12px/1.6 monospace;letter-spacing:1px;text-transform:uppercase}h1{font:normal 46px Georgia;margin:28px 0 20px;letter-spacing:-2px}main{display:grid;grid-template-columns:1fr 1.07fr;gap:22px}section,details{padding:24px;background:white;border:1px solid #dce1db;border-radius:18px}button,input,.upload{padding:10px 14px;border:1px solid #ccd7d2;border-radius:9px;background:white;font:inherit;color:inherit;max-width:100%}button,.upload{cursor:pointer;font-size:14px;letter-spacing:0;text-transform:none}button:hover,.upload:hover,button.active{background:#dffa9c;border-color:#9dc04c}canvas{display:block;margin:15px auto;touch-action:none;cursor:crosshair;background:#112f33;border-radius:14px;max-width:100%}.controls{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}input{width:100%;margin-top:5px}label{display:block;margin-top:15px}.upload{margin:0}#verdict{background:#123937;color:white;padding:22px;border-radius:15px;margin:15px 0}#digit{font:88px/1 Georgia;color:#dbfa89}#route{background:#dffa9c;padding:6px 12px;border-radius:24px;color:#173934}#bars div{display:flex;align-items:center;gap:12px;margin:9px 0;font:14px monospace}progress{flex:1;accent-color:#008474;height:13px}p{margin:8px 0}details{margin-top:16px}summary{cursor:pointer}img{width:100%}#trace{font:14px/1.6 monospace;color:#47706c}#more{color:#435c63}footer{font-size:13px;margin-top:18px} @media(max-width:750px){main{grid-template-columns:1fr}body{padding:0 12px}section{padding:15px}header small{display:none}h1{font-size:36px}}
+</style>
+<nav><strong><i>✓</i>InkCheck</strong><small>● &nbsp; Local inference</small></nav>
+<header><h1>Review a handwritten digit</h1><small>01 / Intake &nbsp; → &nbsp; 02 / Decision</small></header>
+<main><section><div class=row><small id=source>Slip</small><button onclick="clearPad()">Clear & draw</button></div>
+<canvas id=pad width=240 height=240 aria-label="Draw a single digit"></canvas>
+<div class=controls><button onclick="sample(7)">Clear sample</button><button onclick="sample(10)">Ambiguous</button><button onclick="sample(11)">Model error</button><label class=upload>Upload<input id=file type=file accept="image/*" hidden></label></div>
+<label>Expected digit (optional)<input id=expected maxlength=1 inputmode=numeric placeholder="0–9 for a cross-check"></label>
+<label>Policy search<input id=query placeholder="Try “rescan” or “conflict”"></label></section>
+<section><div class=row><small>Review decision</small><small id=route></small></div>
+<div id=verdict><div id=digit></div><p id=answer></p></div>
+<h3>Top candidates</h3><div id=bars></div><p id=truth></p><p id=more></p><hr style="border:0;border-top:1px solid #ddd"><div id=trace></div></section></main>
+<details><summary>Evaluation &amp; model limits</summary><p id=stats></p><p>360 test images from the scikit-learn digits subset. A score is not a guarantee. Drawings and uploads are outside the benchmark. Use one centered, thick digit with a plain background. No data leaves this page.</p><img src="comparison.png" alt="Test macro F1 comparison"><img src="confusion.png" alt="Test confusion matrix"></details>
+<footer>CMPE 297 · Demonstration only · UCI Optical Recognition of Handwritten Digits, E. Alpaydin &amp; C. Kaynak, CC BY 4.0 · <a href="https://doi.org/10.24432/C50P49">Source</a> · <a href="https://creativecommons.org/licenses/by/4.0/">License</a> · Normalized examples</footer>
+<script src=model.js></script><script src=agents.js></script><script>
+const el=id=>document.getElementById(id),pad=el('pad'),ctx=pad.getContext('2d',{willReadFrequently:true});
+let x,example,drawing=false;
+function update(){
+ const r=review(x,el('expected').value,el('query').value);
+ el('route').textContent=r.route;el('answer').textContent=r.answer;
+ el('digit').textContent=r.route==='blank'?'–':r.rank[0].k;
+ el('bars').innerHTML=r.route==='blank'?'Awaiting input':r.rank.slice(0,3).map(o=>'<div>'+o.k+'<progress max=1 value="'+o.p+'"></progress>'+(100*o.p).toFixed(2)+'%</div>').join('');
+ el('truth').textContent=example?'Reference label • '+example.truth:'';
+ el('more').textContent=r.related?'Related policy ['+r.related.id+'] '+r.related.body:'';
+ el('trace').textContent='Reader → '+r.route+' → policy '+r.evidence.id+' → cited draft'
+}
+function sample(i){
+ example=MODEL.examples[i];x=example.x;el('source').textContent='Test slip / '+example.id;
+ ctx.clearRect(0,0,240,240);x.forEach((v,j)=>{ctx.fillStyle='rgba(255,255,244,'+v+')';ctx.fillRect(j%8*30,Math.floor(j/8)*30,30,30)});update()
+}
+function clearPad(){example=null;el('source').textContent='Manual input';ctx.clearRect(0,0,240,240);x=Array(64).fill(0);update()}
+function read(upload=false){
+ let data=ctx.getImageData(0,0,240,240).data;x=Array(64).fill(0);
+ let invert=upload&&data[0]>127&&data[3]>127;
+ for(let i=0;i<57600;i++){let v=data[i*4]/255;x[Math.floor(i/7200)*8+Math.floor(i%240/30)]+=(invert?1-v:v)*data[i*4+3]/255/900}
+ x=x.map(v=>Math.min(1,v));update()
+}
+function point(e){let b=pad.getBoundingClientRect();return [(e.clientX-b.left)*240/b.width,(e.clientY-b.top)*240/b.height]}
+pad.onpointerdown=e=>{if(example)clearPad();drawing=true;pad.setPointerCapture(e.pointerId);ctx.beginPath();ctx.moveTo(...point(e));ctx.lineWidth=32;ctx.lineCap='round';ctx.strokeStyle='white'};
+pad.onpointermove=e=>{if(drawing){ctx.lineTo(...point(e));ctx.stroke();read()}};
+pad.onpointerup=pad.onpointercancel=()=>drawing=false;
+el('file').onchange=async e=>{if(!e.target.files[0])return;let pic=await createImageBitmap(e.target.files[0]);clearPad();ctx.drawImage(pic,0,0,240,240);read(true)};
+el('expected').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'');update()};el('query').oninput=update;
+el('stats').textContent='Test accuracy '+(MODEL.scores.Selected.accuracy*100).toFixed(2)+'% · Draft threshold '+MODEL.threshold;sample(7)
+</script></html>

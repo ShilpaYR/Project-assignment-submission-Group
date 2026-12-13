@@ -1,0 +1,9 @@
+{
+  "mode": "synthetic brightness stress",
+  "reference": 0.3055561134318766,
+  "window": 0.137147216796875,
+  "count": 360,
+  "js_distance": 0.9642852968713279,
+  "provisional_threshold": 0.15,
+  "investigate": true
+}

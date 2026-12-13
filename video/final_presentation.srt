@@ -1,0 +1,777 @@
+1
+00:00:00,250 --> 00:00:06,415
+A handwritten nine arrives on a warehouse
+slip. The classifier says seven, and it
+
+2
+00:00:06,415 --> 00:00:12,503
+sounds very sure. Would you let that value go
+straight into an inventory system?
+
+3
+00:00:12,503 --> 00:00:18,744
+That question motivates InkCheck, a review
+desk for a single handwritten digit. It
+
+4
+00:00:18,744 --> 00:00:24,452
+combines recognition with a second source of
+evidence and a short operating
+
+5
+00:00:24,452 --> 00:00:30,464
+policy. Shilpa covers the data and model.
+Venkata Yashwanth covers the decision
+
+6
+00:00:30,464 --> 00:00:36,324
+workflow and retrieval evaluation. Nitish
+covers deployment, tracking and the
+
+7
+00:00:36,324 --> 00:00:42,261
+demonstration. Our main result is easy to
+remember. The selected network reads
+
+8
+00:00:42,261 --> 00:00:48,501
+three hundred and fifty of three hundred and
+sixty test images correctly. A simple
+
+9
+00:00:48,501 --> 00:00:54,514
+confidence rule catches nine of its ten
+errors. We will keep coming back to the
+
+10
+00:00:54,514 --> 00:01:00,450
+tenth case because it explains why a review
+interface needs more than a score.
+
+11
+00:01:01,250 --> 00:01:07,491
+Each image starts as sixty four numbers. A
+number tells us how much ink appears in
+
+12
+00:01:07,491 --> 00:01:13,579
+a small square. Dividing by sixteen puts
+every feature on the same scale without
+
+13
+00:01:13,579 --> 00:01:19,820
+estimating anything from the test set. Our
+source is the digits subset distributed
+
+14
+00:01:19,820 --> 00:01:25,908
+with scikit learn. It comes from the optical
+recognition collection at the U C I
+
+15
+00:01:25,908 --> 00:01:31,616
+repository. We split these rows again for
+this experiment. One thousand one
+
+16
+00:01:31,616 --> 00:01:37,781
+hundred and sixty seven go to training. Two
+hundred and seventy go to validation.
+
+17
+00:01:37,781 --> 00:01:43,869
+Three hundred and sixty stay aside for
+testing. The bars show how stratification
+
+18
+00:01:43,869 --> 00:01:49,501
+keeps all ten labels represented in each
+partition. There is one important
+
+19
+00:01:49,501 --> 00:01:55,590
+boundary here. The rows have no writer
+identifiers. A good score on these images
+
+20
+00:01:55,590 --> 00:02:01,450
+cannot establish how the model performs for
+an entirely new group of writers.
+
+21
+00:02:02,250 --> 00:02:08,456
+Start with logistic regression. It assigns
+each pixel a separate weight for each
+
+22
+00:02:08,456 --> 00:02:14,585
+possible digit. This makes a useful baseline
+because fitting is inexpensive and
+
+23
+00:02:14,585 --> 00:02:20,481
+the decision rule is easy to inspect. The
+neural network can combine strokes
+
+24
+00:02:20,481 --> 00:02:26,377
+through a hidden layer. A rectified linear
+unit passes a positive signal and
+
+25
+00:02:26,377 --> 00:02:32,583
+suppresses a negative one. The final softmax
+turns ten scores into probabilities
+
+26
+00:02:32,583 --> 00:02:38,944
+that add up to one. Cross entropy puts a
+large cost on being confidently wrong. On
+
+27
+00:02:38,944 --> 00:02:45,073
+the test set the linear model gets three
+hundred and forty six cases right. The
+
+28
+00:02:45,073 --> 00:02:51,279
+selected network gets four more. The middle
+bar shows what happens when we add a
+
+29
+00:02:51,279 --> 00:02:57,485
+noisy copy of the training set. Its accuracy
+ties the selected model. Even small
+
+30
+00:02:57,485 --> 00:03:02,450
+differences in macro F one should be
+interpreted carefully here.
+
+31
+00:03:03,250 --> 00:03:09,155
+We gave the search eight trials and a fixed
+random seed. Each trial chooses a
+
+32
+00:03:09,155 --> 00:03:15,443
+hidden width, a learning rate and a level of
+pixel noise. A repeated configuration
+
+33
+00:03:15,443 --> 00:03:21,578
+can occur because the sampler draws with
+replacement. The best validation result
+
+34
+00:03:21,578 --> 00:03:27,713
+uses ninety six units, a learning rate of one
+hundredth and no added noise. Adam
+
+35
+00:03:27,713 --> 00:03:33,848
+adjusts individual step sizes during
+optimization. We cap training at sixty five
+
+36
+00:03:33,848 --> 00:03:40,137
+epochs to control the work per trial. Some
+fits reach that cap before convergence.
+
+37
+00:03:40,137 --> 00:03:45,658
+The left plot tracks loss through training.
+On the right, points compare
+
+38
+00:03:45,658 --> 00:03:51,717
+confidence with observed accuracy. A bin with
+very few examples can move a long
+
+39
+00:03:51,717 --> 00:03:57,775
+way when one prediction changes. The labels
+show how many examples support each
+
+40
+00:03:57,775 --> 00:04:03,450
+point. That matters when deciding how much
+trust to place in a high score.
+
+41
+00:04:04,250 --> 00:04:11,004
+Read the matrix one row at a time. A row
+holds the true digit. A column holds the
+
+42
+00:04:11,004 --> 00:04:17,591
+predicted digit. The diagonal contains the
+successful reads. Follow the row for
+
+43
+00:04:17,591 --> 00:04:24,178
+nine, and four examples leave that diagonal.
+One becomes seven. Another becomes
+
+44
+00:04:24,178 --> 00:04:30,848
+eight. The other two become five and three.
+This spread makes it hard to fix the
+
+45
+00:04:30,848 --> 00:04:37,685
+problem with one rule about a particular pair
+of digits. The aggregate score hides
+
+46
+00:04:37,685 --> 00:04:44,272
+that weakness. Recall for nine is about
+eighty nine percent. We also saved each
+
+47
+00:04:44,272 --> 00:04:51,026
+failed example with its row number and
+confidence. That lets the next part of the
+
+48
+00:04:51,026 --> 00:04:57,613
+project reproduce an actual error in the
+browser. Venkata Yashwanth will follow
+
+49
+00:04:57,613 --> 00:05:03,700
+one of those examples through the steps
+between a prediction and a review
+
+50
+00:05:03,700 --> 00:05:04,450
+decision.
+
+51
+00:05:05,250 --> 00:05:11,056
+Here is the error from row fifteen seventy
+two. The reference says nine. The
+
+52
+00:05:11,056 --> 00:05:16,862
+largest probability belongs to seven. It
+clears the threshold, so the reader
+
+53
+00:05:16,862 --> 00:05:23,127
+proposes a draft. The reference printed under
+this particular example is there for
+
+54
+00:05:23,127 --> 00:05:28,933
+teaching. The decision logic cannot see that
+label. Instead, an operator can
+
+55
+00:05:28,933 --> 00:05:34,892
+supply an expected digit from another record.
+That is the second input channel
+
+56
+00:05:34,892 --> 00:05:41,156
+alongside the image. Type nine into the
+expected field and the same prediction now
+
+57
+00:05:41,156 --> 00:05:46,504
+triggers a conflict. No weights change. No
+training happens during the
+
+58
+00:05:46,504 --> 00:05:52,081
+interaction. This is a useful separation
+between perception and policy. A
+
+59
+00:05:52,081 --> 00:05:58,345
+classifier can rank possible characters while
+a separate component decides whether
+
+60
+00:05:58,345 --> 00:06:04,533
+there is enough evidence to move forward. A
+wrong expected value can also raise a
+
+61
+00:06:04,533 --> 00:06:05,450
+false alarm.
+
+62
+00:06:06,250 --> 00:06:12,255
+The first check looks for an almost empty
+field. A blank image must never receive
+
+63
+00:06:12,255 --> 00:06:18,038
+a plausible inventory value just because a
+softmax always has a largest entry.
+
+64
+00:06:18,038 --> 00:06:24,117
+Next the router checks whether the supplied
+digit disagrees with the prediction. A
+
+65
+00:06:24,117 --> 00:06:30,197
+disagreement takes priority over the
+confidence rule. When there is no conflict, a
+
+66
+00:06:30,197 --> 00:06:35,979
+score below ninety percent goes to review.
+The remaining cases receive a draft
+
+67
+00:06:35,979 --> 00:06:41,984
+instruction. Each route becomes a search term
+for a small collection of operating
+
+68
+00:06:41,984 --> 00:06:48,064
+rules. The composer attaches the exact
+instruction and its identifier to the model
+
+69
+00:06:48,064 --> 00:06:53,921
+output. A separate text search can pull up a
+related rule. It cannot change the
+
+70
+00:06:53,921 --> 00:06:59,333
+original decision. This makes the workflow
+reproducible. These stages are
+
+71
+00:06:59,333 --> 00:07:05,338
+deterministic components. They do not
+independently plan actions or call a hosted
+
+72
+00:07:05,338 --> 00:07:06,450
+language model.
+
+73
+00:07:07,250 --> 00:07:13,130
+Consider an ambiguous sample. The interface
+gives the reviewer several candidate
+
+74
+00:07:13,130 --> 00:07:19,011
+digits and shows the leading probabilities.
+The policy for uncertain cases tells
+
+75
+00:07:19,011 --> 00:07:24,965
+the reviewer to compare the two most likely
+readings. The sentence is copied from
+
+76
+00:07:24,965 --> 00:07:30,845
+the retrieved rule. Its identifier appears
+beside the answer. Now search for the
+
+77
+00:07:30,845 --> 00:07:36,872
+word rescan. The extra instruction is
+displayed below the original answer. Keeping
+
+78
+00:07:36,872 --> 00:07:42,900
+these two areas separate prevents a general
+policy question from silently changing
+
+79
+00:07:42,900 --> 00:07:48,927
+the current case. There is a tradeoff. Exact
+word matching is fast, cheap and easy
+
+80
+00:07:48,927 --> 00:07:54,734
+to inspect. It has limited vocabulary. A user
+can phrase a perfectly reasonable
+
+81
+00:07:54,734 --> 00:08:00,614
+request in words that never occur in the rule
+index. Our evaluation deliberately
+
+82
+00:08:00,614 --> 00:08:06,274
+includes examples of that problem to show
+what happens when the search has no
+
+83
+00:08:06,274 --> 00:08:07,450
+supported match.
+
+84
+00:08:08,250 --> 00:08:14,201
+We created sixteen short queries with a
+target rule for each one. Four queries
+
+85
+00:08:14,201 --> 00:08:20,382
+belong to each of the four routes. Precision
+at one asks whether the first answer
+
+86
+00:08:20,382 --> 00:08:26,409
+is correct. Recall at two checks whether the
+target appears among the first two
+
+87
+00:08:26,409 --> 00:08:32,513
+results. Since each query has one target, we
+can score both with a simple yes or
+
+88
+00:08:32,513 --> 00:08:38,770
+no. Both scores reach seventy five percent.
+Ready, unsure, disagrees and illegible
+
+89
+00:08:38,770 --> 00:08:45,026
+fail to match. Increasing the result limit
+cannot recover a rule if every document
+
+90
+00:08:45,026 --> 00:08:50,978
+scores zero. Citation matching succeeds on
+five scripted decisions because the
+
+91
+00:08:50,978 --> 00:08:56,929
+composer copies the retrieved sentence. This
+is a narrow consistency check. It
+
+92
+00:08:56,929 --> 00:09:02,956
+does not measure the full meaning of an
+answer. A future comparison should test
+
+93
+00:09:02,956 --> 00:09:08,450
+semantic retrieval against fresh paraphrases
+from independent reviewers.
+
+94
+00:09:09,250 --> 00:09:15,486
+These curves describe how the system ranks
+each digit against all other digits. A
+
+95
+00:09:15,486 --> 00:09:21,105
+high area under a curve can coexist with a
+costly mistake at a particular
+
+96
+00:09:21,105 --> 00:09:27,264
+operating point. Let us count the actual
+workload instead. At the chosen cutoff,
+
+97
+00:09:27,264 --> 00:09:33,422
+three hundred and thirty five images qualify
+for draft entry without an expected
+
+98
+00:09:33,422 --> 00:09:39,504
+digit. Twenty five need a second look. Nine
+of those twenty five are errors and
+
+99
+00:09:39,504 --> 00:09:45,663
+sixteen are correct predictions. The
+remaining error slips into the draft queue.
+
+100
+00:09:45,663 --> 00:09:51,898
+For a real deployment, the cost of a missed
+error and the time required to review
+
+101
+00:09:51,898 --> 00:09:58,057
+each case would determine the operating
+point. That choice belongs on validation
+
+102
+00:09:58,057 --> 00:10:04,061
+data. Our test numbers describe one fixed
+policy. Nitish will now show how the
+
+103
+00:10:04,061 --> 00:10:09,450
+system records an experiment and moves a
+trained model into a browser.
+
+104
+00:10:10,250 --> 00:10:16,149
+A reported number is useful only if we can
+find the run that produced it. Each
+
+105
+00:10:16,149 --> 00:10:22,124
+trial records its width, learning rate, noise
+level and validation score in M L
+
+106
+00:10:22,124 --> 00:10:28,023
+flow. The selected run also records the test
+metrics and the exported model. A
+
+107
+00:10:28,023 --> 00:10:34,224
+registry entry points back to the artifact. A
+separate record contains the hash of
+
+108
+00:10:34,224 --> 00:10:40,123
+the model file. This lets a reviewer check
+whether a particular browser bundle
+
+109
+00:10:40,123 --> 00:10:46,249
+matches the export. The dataset snapshot
+records the input hash and the exact row
+
+110
+00:10:46,249 --> 00:10:52,375
+numbers in each split. When results change,
+start by comparing those identifiers.
+
+111
+00:10:52,375 --> 00:10:58,047
+Then check the software versions and the
+random seed. Local tracking uses a
+
+112
+00:10:58,047 --> 00:11:04,022
+database created during execution. The
+repository includes portable reports and
+
+113
+00:11:04,022 --> 00:11:09,769
+screenshots so reviewers can inspect results
+without relying on the original
+
+114
+00:11:09,769 --> 00:11:10,450
+computer.
+
+115
+00:11:11,250 --> 00:11:16,955
+TensorBoard supplies another view of the
+experiment. The loss series follows
+
+116
+00:11:16,955 --> 00:11:22,885
+successive training epochs. A separate
+validation series follows search trials.
+
+117
+00:11:22,885 --> 00:11:28,815
+These horizontal axes mean different things.
+Moving to a later trial can change
+
+118
+00:11:28,815 --> 00:11:34,745
+the width or the learning rate. Moving to a
+later epoch continues a single fit.
+
+119
+00:11:34,745 --> 00:11:40,825
+The test metrics are recorded as individual
+values after selection. We also ran a
+
+120
+00:11:40,825 --> 00:11:46,905
+simple shift experiment. Multiplying image
+intensities by point four five reduces
+
+121
+00:11:46,905 --> 00:11:52,985
+average ink from about point three one to
+point one four. Accuracy stays the same
+
+122
+00:11:52,985 --> 00:11:59,140
+in this particular test. A change in the
+input distribution is worth investigating
+
+123
+00:11:59,140 --> 00:12:05,070
+even when labels show no immediate
+degradation. This synthetic brightness check
+
+124
+00:12:05,070 --> 00:12:10,925
+says little about rotation, off center crops
+or handwriting from an unfamiliar
+
+125
+00:12:10,925 --> 00:12:11,450
+device.
+
+126
+00:12:12,250 --> 00:12:17,898
+The deployment exports two weight matrices
+and two bias vectors. The browser
+
+127
+00:12:17,898 --> 00:12:23,621
+computes the hidden activations and subtracts
+the largest output score before
+
+128
+00:12:23,621 --> 00:12:29,492
+taking exponentials. That keeps the softmax
+calculation numerically stable. Our
+
+129
+00:12:29,492 --> 00:12:35,067
+browser check compares all ten scores on
+twelve examples against the Python
+
+130
+00:12:35,067 --> 00:12:40,789
+export. The maximum difference must stay
+below one ten billionth. The app can
+
+131
+00:12:40,789 --> 00:12:46,735
+therefore run without a prediction server. A
+Docker image serves the same static
+
+132
+00:12:46,735 --> 00:12:52,383
+files. The included cloud workflow trains on
+a hosted runner, runs tests and
+
+133
+00:12:52,383 --> 00:12:58,329
+collects evidence when triggered. We have
+local execution evidence. A successful
+
+134
+00:12:58,329 --> 00:13:04,126
+hosted run still needs a connection to the
+target repository. Separating those
+
+135
+00:13:04,126 --> 00:13:10,072
+claims is important because a configuration
+file alone cannot demonstrate that a
+
+136
+00:13:10,072 --> 00:13:12,450
+cloud job finished successfully.
+
+137
+00:13:13,250 --> 00:13:19,448
+Watch the recorded walkthrough. First a clear
+seven enters the draft queue. Next
+
+138
+00:13:19,448 --> 00:13:25,182
+an ambiguous image goes to review. Then a
+nine receives a confident seven.
+
+139
+00:13:25,182 --> 00:13:31,302
+Entering nine flags the conflict. Clearing
+the field asks for a new scan. These
+
+140
+00:13:31,302 --> 00:13:37,655
+steps exercise the same code available on the
+public page. The recording shows the
+
+141
+00:13:37,655 --> 00:13:43,931
+sample buttons so that another person can
+repeat the cases. For a custom example,
+
+142
+00:13:43,931 --> 00:13:50,129
+clear the pad and draw a large digit. Leave a
+little space around the edges. The
+
+143
+00:13:50,129 --> 00:13:56,405
+app averages the input into an eight by eight
+grid. That simple preprocessing can
+
+144
+00:13:56,405 --> 00:14:02,293
+lose thin strokes. A drawing may produce a
+surprising prediction even if the
+
+145
+00:14:02,293 --> 00:14:08,104
+benchmark score looks excellent. Check the
+candidate bars and consider what
+
+146
+00:14:08,104 --> 00:14:13,450
+additional information would help a reviewer
+resolve the uncertainty.
+
+147
+00:14:14,250 --> 00:14:19,426
+Return to the original question. Would we let
+this seven go straight into
+
+148
+00:14:19,426 --> 00:14:25,170
+inventory? The test case on screen gives a
+concrete reason to keep a verification
+
+149
+00:14:25,170 --> 00:14:30,842
+step. The classifier improves on the linear
+baseline by four correct images. The
+
+150
+00:14:30,842 --> 00:14:36,018
+confidence rule sends fewer than seven
+percent of examples to review. One
+
+151
+00:14:36,018 --> 00:14:41,762
+incorrect draft remains. The policy search
+also misses four ordinary phrases. Our
+
+152
+00:14:41,762 --> 00:14:47,576
+next experiment would collect independent
+handwriting and real operator questions,
+
+153
+00:14:47,576 --> 00:14:53,320
+then freeze a new evaluation set before
+changing either component. The repository
+
+154
+00:14:53,320 --> 00:14:58,921
+includes the training notebook, plots,
+decision traces and browser application.
+
+155
+00:14:58,921 --> 00:15:04,736
+The public link lets you try the failure case
+yourself. The key engineering result
+
+156
+00:15:04,736 --> 00:15:10,196
+is that a reviewer can follow one
+questionable value from its original pixels
+
+157
+00:15:10,196 --> 00:15:14,450
+through the model and into a specific,
+inspectable decision.
