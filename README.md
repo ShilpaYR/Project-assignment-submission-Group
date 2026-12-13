@@ -2,6 +2,10 @@
 
 [Open the public app](https://inkcheck-297.wavysouffle4.chatgpt.site) · [Report](report/final_report.pdf) · [Supplement](docs/supplementary.pdf) · [Executed notebook](notebooks/InkCheck.ipynb) · [Slides](deck/presentation.pptx) · [Presentation](video/final_presentation_github.mp4)
 
+[**Watch the presentation on YouTube**](https://youtu.be/W-YIShE3mGk) · [Successful cloud training run](https://github.com/ShilpaYR/Project-assignment-submission-Group/actions/runs/49044169803)
+
+[![InkCheck video](https://i.ytimg.com/vi/W-YIShE3mGk/hqdefault.jpg)](https://youtu.be/W-YIShE3mGk)
+
 **Try the failure first.** Select **Model error**. The model assigns 93.48% to seven on a handwritten nine. Enter **9** under Expected digit. The predicted probabilities stay fixed while the decision changes from draft to conflict. Choose **Ambiguous** and search for **rescan** to see two separate sources of guidance.
 
 ![InkCheck conflict example](docs/desk3.png)
@@ -77,8 +81,8 @@ The lifecycle checklist draws on Ben Wilson’s Machine Learning Engineering in 
 | Observability | [MLflow](docs/mlflow.png), [TensorBoard](docs/tensorboard.png), [workflow audit](pipelines/audit.py) |
 | Quality gates | [Tests](tests/test_project.py), [five passed](reports/tests.txt) |
 | Monitoring | [Synthetic shift](reports/drift.json). Run python pipelines/monitor.py window.npy for normalized N × 64 inputs. Investigate Jensen-Shannon distances above 0.15, a provisional trigger. |
-| Cloud training and testing | [GitHub Actions](.github/workflows/train.yml) configured for a hosted CPU runner. Run evidence pending. |
-| Deployment | [Live inference](https://inkcheck-297.wavysouffle4.chatgpt.site), [Dockerfile](Dockerfile), [manual Pages workflow](.github/workflows/pages.yml). Docker and Pages unverified. |
+| Cloud training and testing | [GitHub Actions](.github/workflows/train.yml) configured for a hosted CPU runner. [Run 1 passed in 1m 53s](https://github.com/ShilpaYR/Project-assignment-submission-Group/actions/runs/49044169803). |
+| Deployment | [Live inference](https://inkcheck-297.wavysouffle4.chatgpt.site), [Dockerfile](Dockerfile), [manual Pages workflow](.github/workflows/pages.yml). Docker build passed. Pages deployment unverified. |
 | Release | Retain the last tested app bundle. Restore it if checks fail, compare the registry hash and replay the five scenarios. |
 
 ## Team contributions and presentation
@@ -93,14 +97,9 @@ CMPE 297 • San José State University. The following role allocation is propos
 
 [Video setup and chapters](video/README.md) · [Script](video/script.json) · [Captions](video/final_presentation.srt) · [Browser recording](video/demo.webm)
 
-## Submission status
+## Reproducibility
 
-- [x] Public demo, executed training notebook, local metrics, dashboard captures, report, supplementary PDF and slide deck.
-- [x] Synthetic narrated presentation with a recorded demonstration.
-- [ ] Match the original proposal. No confirmed CMPE 297 proposal was available.
-- [ ] Confirm team contributions and record the three members presenting. Publish the approved video to YouTube and add its URL.
-- [ ] Push and verify hosted training. From an unpacked, clean distribution use bash publish.sh with GitHub credentials configured. The script stops if tracked files already exist. It includes the 720p video and leaves the 1080p master out of Git.
-- [ ] Verify signed-out access and submit [the repository URL](https://github.com/ShilpaYR/Project-assignment-submission-Group) to Canvas and the class spreadsheet.
+[Hosted workflow evidence](reports/hosted_run.json) covers training, browser evaluation, tests, drift analysis and the Docker build at commit 1803d09. The optional LLM judge remains untested.
 
 ## Data attribution
 

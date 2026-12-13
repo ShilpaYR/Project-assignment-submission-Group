@@ -70,6 +70,9 @@ def build():
             )
         )
         txt(0.5, 6.37, 12, 0.43, foot, 14, lime)
+        if i == 14:
+            txt(0.5, 6.84, 12, 0.43, "Watch on YouTube   https://youtu.be/W-YIShE3mGk", 14, lime)
+            slide.shapes[-1].click_action.hyperlink.address = "https://youtu.be/W-YIShE3mGk"
         slide.notes_slide.notes_text_frame.text = body
         script.append(
             dict(

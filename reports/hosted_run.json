@@ -1,0 +1,33 @@
+{
+  "name": "Train and validate InkCheck",
+  "id": "49044169803",
+  "runUrl": "https://github.com/ShilpaYR/Project-assignment-submission-Group/actions/runs/49044169803",
+  "state": {
+    "status": "WORKFLOW_RUN_STATUS_COMPLETED",
+    "conclusion": "WORKFLOW_RUN_CONCLUSION_SUCCESS"
+  },
+  "createdAt": {
+    "timestamp": "2026-12-13T00:10:26Z",
+    "isToday": true,
+    "isCurrentYear": true
+  },
+  "timing": {
+    "kind": "WORKFLOW_RUN_TIMING_KIND_DURATION",
+    "text": "1m 53s"
+  },
+  "workflowFilePath": ".github/workflows/train.yml",
+  "description": {
+    "primaryText": "Commit",
+    "linkText": "1803d09",
+    "linkUrl": "/ShilpaYR/Project-assignment-submission-Group/commit/1803d096104b0ae0bb1c74d908438546ee077c20",
+    "action": "pushed",
+    "showActor": true,
+    "actorName": "ShilpaYR",
+    "actorUrl": "/ShilpaYR",
+    "actorType": "WORKFLOW_RUN_ACTOR_TYPE_USER",
+    "actorHovercard": {
+      "type": "WORKFLOW_RUN_HOVERCARD_TYPE_USER",
+      "url": "/users/ShilpaYR/hovercard"
+    }
+  }
+}

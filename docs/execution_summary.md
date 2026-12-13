@@ -16,4 +16,4 @@ The Python 3.12 run used one OpenBLAS and OpenMP thread. Notebook cells ran in s
 
 The recording used the local app bundle. The public deployment returned the InkCheck page in a separate HTTP check. The demo weights match the selected export. Open the app and try Model error followed by expected digit 9. The reference label appears only for test fixtures.
 
-No external language model calls, live monitoring, Docker execution or hosted training run are included in this evidence. The GitHub workflow is configured to perform a fresh evaluation on push. Screenshots and tests describe this build only.
+[GitHub Actions run 1](https://github.com/ShilpaYR/Project-assignment-submission-Group/actions/runs/49044169803) passed in 1 minute 53 seconds at commit 1803d09. It ran training, browser evaluation, tests, drift analysis, a Docker build and artifact upload. Local results above are distinct from the hosted run. Live drift monitoring and external language-model evaluation remain unverified.

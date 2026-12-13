@@ -11,7 +11,7 @@ src/train.py defines split, augment, fit and train. The snapshot records exactly
 
 ## Presentation and links
 
-The recorded demonstration is video/demo.webm. The full presentation is video/final_presentation_github.mp4. Its text is in video/script.json. YouTube publication is pending. The target repository is https://github.com/ShilpaYR/Project-assignment-submission-Group
+The recorded demonstration is video/demo.webm. The full presentation is video/final_presentation_github.mp4. Its text is in video/script.json. Watch on YouTube at https://youtu.be/W-YIShE3mGk The target repository is https://github.com/ShilpaYR/Project-assignment-submission-Group
 
 ---
 # 02   Decision audit

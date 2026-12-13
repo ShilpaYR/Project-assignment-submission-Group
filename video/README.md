@@ -39,4 +39,4 @@ Edit outline.txt and run python deck/build.py to regenerate both speaker notes a
 14:14 Conclusions
 ```
 
-After upload, add the actual YouTube link to README.md, docs/supplementary.md and the last slide in deck/build.py. Regenerate the deck and supplementary PDF. Confirm the video opens while signed out.
+[Watch the uploaded presentation](https://youtu.be/W-YIShE3mGk)

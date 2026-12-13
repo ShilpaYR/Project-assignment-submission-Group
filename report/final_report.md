@@ -107,7 +107,7 @@ A simulated intensity multiplier of 0.45 changed mean ink to 0.1371 against a tr
 # 07   Reproducibility and limits
 ## Operations
 
-The local run records trials in MLflow and scalar events in TensorBoard. The model registry links an exported file to a run. A browser audit exercises five decisions. The included hosted workflow repeats training, checks quality gates and builds a container when run on GitHub. The public app serves static weights. Hosted training, Docker execution and optional language-model evaluation lack run evidence in this package.
+The local run records trials in MLflow and scalar events in TensorBoard. The model registry links an exported file to a run. A browser audit exercises five decisions. The included hosted workflow repeats training, checks quality gates and builds a container when run on GitHub. The public app serves static weights. GitHub Actions run 49044169803 completed training, testing and a Docker build in 113 seconds. The optional language-model evaluation remains untested.
 
 ## Conclusion
 
